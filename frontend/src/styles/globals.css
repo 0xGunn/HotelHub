@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --color-brand: 84 90 249;
+    --color-brand-strong: 61 67 255;
+    --color-brand-soft: 238 237 255;
+    --color-brand-softer: 245 244 255;
+    --color-page: 244 242 255;
+    --color-surface: 255 255 255;
+    --color-surface-soft: 245 247 251;
+    --color-ink: 23 24 39;
+    --color-muted: 113 117 139;
+    --color-hairline: 226 231 240;
+    --brand: #545af9;
+    --brand-strong: #3d43ff;
+    --brand-soft: #eeedff;
+    --page-bg: #f4f2ff;
+    --surface: #ffffff;
+    --surface-soft: #f8f8fc;
+    --text: #171827;
+    --muted: #85889b;
+    --border: #e9e9f3;
+    --green: #10b981;
+    --orange: #f59e0b;
+    --red: #ef4444;
+    --radius-shell: 24px;
+    --radius-card: 14px;
+    --shadow-card: 0 3px 16px rgba(39, 42, 90, 0.05);
+    --shadow-shell: 0 20px 55px rgba(68, 60, 159, 0.13);
+  }
+
+  :root.dark {
+    color-scheme: dark;
+    --color-brand: 151 155 255;
+    --color-brand-strong: 170 173 255;
+    --color-brand-soft: 47 48 82;
+    --color-brand-softer: 36 38 62;
+    --color-page: 15 17 29;
+    --color-surface: 25 28 44;
+    --color-surface-soft: 18 21 35;
+    --color-ink: 237 239 250;
+    --color-muted: 164 171 195;
+    --color-hairline: 53 58 80;
+  }
+
+  * {
+    @apply border-hairline;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /*
+   * The app runs edge to edge, so the body is only ever seen behind an
+   * overscroll bounce. A flat surface colour keeps that from flashing a
+   * gradient that belongs to nothing on screen.
+   */
+  body {
+    @apply bg-surface-soft font-sans text-ink antialiased;
+    min-height: 100vh;
+  }
+
+  /* The viewport is the app frame; nothing outside it should scroll. */
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* Visible, consistent keyboard focus across the app. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand/60 ring-offset-2 ring-offset-surface;
+  }
+}
+
+@layer components {
+  .hh-card {
+    @apply rounded-card border border-hairline bg-surface shadow-card;
+  }
+
+  /*
+   * Full-viewport app frame. `dvh` tracks the real visible height on mobile,
+   * where the browser's toolbars grow and shrink; `vh` is the fallback for
+   * browsers that do not support it. The order matters — the second wins
+   * wherever it is understood.
+   */
+  .hh-shell {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .hh-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #d9d8ea transparent;
+  }
+
+  .hh-scroll::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  .hh-scroll::-webkit-scrollbar-thumb {
+    background: #d9d8ea;
+    border-radius: 999px;
+  }
+
+  .hh-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .hh-skeleton {
+    @apply animate-shimmer rounded-md;
+    background-image: linear-gradient(90deg, rgb(var(--color-hairline)) 0%, rgb(var(--color-surface-soft)) 40%, rgb(var(--color-hairline)) 80%);
+    background-size: 480px 100%;
+  }
+}
+
+/* Recharts: remove the default focus rectangle on bars/dots. */
+.recharts-wrapper svg:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+/* Consistent typography and quieter surfaces across operations screens. */
+@layer base {
+  body { font-feature-settings: "cv11", "ss01"; }
+  table { font-variant-numeric: tabular-nums; }
+  thead { background: rgb(var(--color-surface-soft) / .8); }
+  th { letter-spacing: .035em; }
+  td, th { vertical-align: middle; }
+}
+@layer components {
+  .hh-card { box-shadow: 0 2px 6px rgb(15 23 42 / .025); }
+  .hh-scroll { scrollbar-color: rgb(var(--color-hairline)) transparent; }
+  .hh-scroll::-webkit-scrollbar-thumb { background: rgb(var(--color-hairline)); }
+}

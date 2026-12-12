@@ -1,0 +1,27 @@
+# Pinned to the versions this project was developed and tested against.
+# Install:  pip install -r requirements.txt
+
+# Web framework
+fastapi==0.162.4
+uvicorn[standard]==0.54.0
+pydantic==2.14.3
+pydantic-settings==2.16.2
+
+# Database
+SQLAlchemy==2.1.8
+alembic==1.20.1
+# Optional MySQL driver — install when pointing DATABASE_URL at MySQL:
+#   pip install PyMySQL
+#   DATABASE_URL=mysql+pymysql://user:pass@localhost:3306/hotelhub
+
+# Data analysis and server-rendered charts
+pandas==3.1.1
+numpy==2.5.4
+matplotlib==3.11.2
+
+# Tests
+pytest==9.2.0
+httpx==0.28.1
+
+# MySQL 8 authentication support
+PyMySQL[rsa]==1.2.4

@@ -1,0 +1,38 @@
+# Optional: a MySQL server for the "upgrade from SQLite" path.
+#
+#   docker compose up -d
+#   cd backend
+#   pip install PyMySQL
+#   # in backend/.env:
+#   #   DATABASE_URL=mysql+pymysql://hotelhub:hotelhub@localhost:3306/hotelhub
+#   alembic upgrade head
+#   python -m app.scripts.seed --reset
+#
+# SQLite remains the default and needs none of this.
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: hotelhub-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: hotelhub
+      MYSQL_USER: hotelhub
+      MYSQL_PASSWORD: hotelhub
+      # Demo credentials only — never use these outside a local machine.
+      MYSQL_ROOT_PASSWORD: hotelhub-root
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-photelhub-root"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mysql-data:
